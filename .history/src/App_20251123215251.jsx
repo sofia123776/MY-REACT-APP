@@ -1,0 +1,50 @@
+import { useState } from 'react'
+import reactLogo from './assets/react.svg'
+import viteLogo from '/vite.svg'
+import './App.css'
+//import Myphoto from './assets/profilepicture.jpg'
+
+
+
+const user ={
+  name:"Sofia",
+  age:30, 
+  imageUrl:"src/assets/profilepicture.jpg",
+  imageSize:90,
+
+}
+
+ function Myapp(){
+  return(
+  <div>
+    <h1>{user.name}</h1>
+    <img src={user.imageUrl} alt="profile picture" style={{
+
+      width:user.imageSize,
+      height:user.imageSize,
+    }}/>
+  </div>  
+  );
+
+}
+
+const products = [
+  {title: 'Kales', isFruit: false, id :1},
+  {title: 'Managu', isFruit: false, id :2},
+  {title: 'Mango', isFruit: true, id :3},
+];
+
+function Veges(){
+  
+    const listitems = products.map(product =>
+    <li key={products.id}
+    style={{color= product.isFruit?'mangete':'darkgreen'}}>
+      {product.title}</li>);
+
+      return(
+        <ul>{listitems}</ul>
+      );
+  
+}
+
+export default Myapp;
